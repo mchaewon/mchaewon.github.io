@@ -1,248 +1,739 @@
-<!DOCTYPE HTML>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<title>Chaewon Moon</title>
-<meta name="author" content="Chaewon Moon">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
-<!--
-  This file is self-contained: the CSS below is embedded, so it works on its own.
-  If you'd rather use the original Barron stylesheet.css, delete this <style> block
-  and add:  <link rel="stylesheet" type="text/css" href="stylesheet.css">
--->
+<title>Chaewon Moon</title>
+<meta name="description" content="Chaewon Moon, M.S. student in the Video Intelligence Lab at Kyungpook National University. Research on 3D scene understanding, 3D reconstruction, and image/video restoration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
 <style>
-  body {
-    font-family: 'Lato', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    font-weight: 300;
-    font-size: 15px;
-    line-height: 1.5;
-    color: #000;
-    margin: 0;
-    padding: 0;
-    background: #fff;
+:root {
+  /* Layout: a CV ledger. Section names sit in a narrow left rail, entries run in a
+     reading-width column beside them, and dates line up down the right edge.
+     Everything stacks into one column on phones. */
+  --paper: #f5f7f9;
+  --surface: #ffffff;
+  --ink: #141a22;
+  --muted: #566172;
+  --rule: #dce1e8;
+  --accent: #0b6e69;
+  --accent-soft: #e0efed;
+
+  --font-display: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-body: "IBM Plex Sans", "IBM Plex Sans KR", system-ui, -apple-system, "Segoe UI",
+               "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --step--1: 0.8125rem;
+  --step-0: 1rem;
+  --step-1: 1.0625rem;
+  --step-2: 1.375rem;
+  --step-3: clamp(2.5rem, 7vw, 3.75rem);
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f1318;
+    --surface: #171c23;
+    --ink: #e7ebf0;
+    --muted: #9aa5b4;
+    --rule: #28313b;
+    --accent: #5cc9bf;
+    --accent-soft: #15302e;
+    color-scheme: dark;
   }
-  a { color: #1772d0; text-decoration: none; }
-  a:hover { color: #f09228; text-decoration: none; }
-  p { margin: 8px 0; }
-  .name { font-size: 32px; font-weight: 400; margin: 0; }
-  .papertitle { font-weight: 600; font-size: 16px; }
-  .highlight { color: #f09228; }
-  h2 {
-    font-weight: 400;
-    margin: 12px 0 4px 0;
-    padding-bottom: 4px;
-    border-bottom: 1px solid #ddd;
-  }
-  em { color: #333; }
-  img.profile {
-    width: 100%;
-    max-width: 100%;
-    object-fit: cover;
-    border-radius: 50%;
-  }
-  .thumb { width: 160px; max-width: 100%; }
-  @media (max-width: 640px) { .thumb { width: 110px; } }
+}
+
+:root[data-theme="dark"] {
+  --paper: #0f1318;
+  --surface: #171c23;
+  --ink: #e7ebf0;
+  --muted: #9aa5b4;
+  --rule: #28313b;
+  --accent: #5cc9bf;
+  --accent-soft: #15302e;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; }
+
+[hidden] { display: none !important; }
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover { text-decoration-color: currentColor; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+[lang="ko"] { word-break: keep-all; overflow-wrap: anywhere; }
+
+abbr[title] { text-decoration: none; }
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  z-index: 10;
+}
+.skip:focus { top: 1rem; }
+
+.page {
+  max-width: 62rem;
+  margin-inline: auto;
+  padding: 0 clamp(1.125rem, 4vw, 2.5rem) 3rem;
+}
+
+/* ---------- Top navigation ---------- */
+
+.topnav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.topnav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topnav li a {
+  font-size: 0.875rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+.topnav li a:hover { color: var(--accent); }
+
+/* ---------- Introduction ---------- */
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2rem 3rem;
+  padding-block: clamp(2.5rem, 7vw, 4.5rem) clamp(2.25rem, 6vw, 3.5rem);
+}
+
+.intro h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.affiliation {
+  margin: 0.9rem 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.lede {
+  max-width: 62ch;
+  margin: 1.25rem 0 0;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+}
+
+.portrait {
+  margin: 0;
+  width: clamp(8.5rem, 20vw, 12rem);
+  aspect-ratio: 4 / 5;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--accent-soft);
+  border: 1px solid var(--rule);
+}
+.portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Section ledger ---------- */
+
+.row {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  column-gap: 3rem;
+  padding-block: 2.25rem;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 0.5rem;
+}
+
+.row > h2 {
+  position: sticky;
+  top: 1.25rem;
+  align-self: start;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 500;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.entries { display: grid; gap: 1.6rem; }
+
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.2rem 1.5rem;
+}
+
+.entry h3 {
+  margin: 0;
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.when {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.detail {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--muted);
+}
+.detail.title { color: var(--ink); max-width: 60ch; }
+.detail .work { color: var(--ink); }
+
+.label {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* Research interests */
+
+.interests {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.6rem 2.5rem;
+}
+
+.interests h3 {
+  margin: 0;
+  padding-top: 0.6rem;
+  border-top: 2px solid var(--accent);
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.interests ul {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0.45rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+}
+
+/* MPEG working groups */
+
+.wg {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.2rem 1rem;
+  margin: 0.35rem 0 0;
+}
+.wg dt {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  line-height: 1.97;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.wg dd { margin: 0; color: var(--muted); }
+
+/* Publications */
+
+.legend {
+  margin: 0 0 1.5rem;
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+.legend span + span { margin-left: 1.25rem; }
+
+.pubs {
+  display: grid;
+  gap: 1.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pub {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  column-gap: 1.5rem;
+  align-items: start;
+}
+
+.venue { display: grid; gap: 0.1rem; }
+.venue-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--accent);
+}
+.venue-year {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+/* Method figure. Paper figures are drawn on white, so the plate stays white in both themes. */
+.pub-figure {
+  margin: 0.85rem 0 0;
+  padding: 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: #ffffff;
+}
+.pub-figure img { display: block; width: 100%; height: auto; }
+
+.pub h3 {
+  margin: 0;
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.authors {
+  margin: 0.35rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.authors strong { font-weight: 600; color: var(--ink); }
+
+.summary {
+  max-width: 62ch;
+  margin: 0.6rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+/* Authorship role: filled for first author, outlined for co-author. */
+.role {
+  display: inline-block;
+  margin-right: 0.5rem;
+  padding: 0.05rem 0.45rem;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  vertical-align: 0.08em;
+}
+.role-first { background: var(--accent-soft); color: var(--accent); }
+.role-co { border-color: var(--rule); color: var(--muted); }
+
+.pub-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.1rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+.pub-meta .note { color: var(--muted); }
+
+.links a[target="_blank"]::after,
+.pub-meta a[target="_blank"]::after {
+  content: "\2197";
+  display: inline-block;
+  margin-left: 0.2em;
+  font-size: 0.85em;
+  text-decoration: none;
+}
+
+/* Contacts */
+
+.contacts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+}
+.contacts dt {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  line-height: 1.97;
+  color: var(--muted);
+}
+.contacts dd { margin: 0; }
+.contacts dd ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+footer {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 760px) {
+  .row { grid-template-columns: minmax(0, 1fr); row-gap: 1.1rem; padding-block: 1.9rem; }
+  .row > h2 { position: static; }
+  .pub { display: flex; flex-direction: column; gap: 0.4rem; }
+  .pub-venue-col { display: contents; }
+  .venue { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.7rem; }
+}
+
+@media (max-width: 560px) {
+  .intro { grid-template-columns: minmax(0, 1fr); }
+  .portrait { order: -1; width: 7.5rem; }
+  .entry { grid-template-columns: minmax(0, 1fr); }
+  .interests { grid-template-columns: minmax(0, 1fr); }
+  .topnav ul { gap: 0.25rem 1.1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+@media print {
+  .topnav ul, .skip { display: none; }
+  .row > h2 { position: static; }
+  body { background: #ffffff; }
+}
 </style>
 </head>
-
 <body>
-<table style="width:100%;max-width:800px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-<tr style="padding:0px">
-<td style="padding:0px">
+<a class="skip" href="#main">Skip to content</a>
 
-  <!-- ===================== HEADER ===================== -->
-  <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-  <tr style="padding:0px">
-    <td style="padding:2.5%;width:63%;vertical-align:middle">
-      <p class="name" style="text-align:center;">Chaewon Moon</p>
-      <p>
-        <!-- TODO: 아래 소개 문단은 초안입니다. 자유롭게 고쳐 쓰세요. -->
-        I'm a master's student in <a href="https://sites.google.com/view/knuvi">Video Intelligence Lab</a> 
-        in Department of Computer Science and Engineering at
-        <a href="https://en.knu.ac.kr/">Kyungpook National University</a>.
-        studying 3D perception and 3D reconstruction.
-        My research focuses on 3D reconstruction, 3D perception, and diffusion models.
-      </p>
-      <p style="text-align:center">
-        <!-- TODO: 아래 링크들을 본인 것으로 바꾸세요 (# 는 임시값) -->
-        <a href="mailto:moonchaewon2@knu.ac.kr">Email</a> &nbsp;/&nbsp;
-        <a href="data/cv_moonchaewon.pdf">CV</a> &nbsp;/&nbsp;
-        <a href="https://scholar.google.com/citations?user=HTPaLZ4AAAAJ&hl=ko">Scholar</a> &nbsp;/&nbsp;
-        <a href="https://github.com/mchaewon">GitHub</a> &nbsp;/&nbsp;
-        <a href="https://www.linkedin.com/in/chaewonmoon2/">Linkedin</a>
-      </p>
-    </td>
-    <td style="padding:2.5%;width:37%;max-width:37%">
-      <!-- TODO: images/profile.jpg 에 프로필 사진을 넣으세요 -->
-      <img class="profile" alt="profile photo" src="images/profile.png">
-    </td>
-  </tr>
-  </tbody></table>
+<div class="page" id="top">
 
-  <!-- ===================== INTRO ===================== -->
-  <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-  <tr>
-    <td style="padding:16px;width:100%;vertical-align:middle">
-      <h2>Research</h2>
-      <p style="font-size:13px;color:#666;">* denotes equal contribution.</p>
-    </td>
-  </tr>
-  </tbody></table>
+  <nav class="topnav" aria-label="Sections">
+    <a class="wordmark" href="#top">Chaewon Moon</a>
+    <ul>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
 
-  <!-- ===================== PAPER LIST ===================== -->
-  <table style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+  <header class="intro">
+    <div>
+      <h1>Chaewon Moon</h1>
+      <p class="affiliation">M.S. Student · School of Computer Science and Engineering<br>Kyungpook National University (KNU)</p>
+      <p class="lede">I am a master's student in the <a href="https://sites.google.com/view/knuvi" target="_blank" rel="noopener">Video Intelligence Lab</a> at <a href="https://en.knu.ac.kr/" target="_blank" rel="noopener">Kyungpook National University</a>, advised by Prof. Sang-hyo Park. My research focuses on 3D reconstruction, 3D perception, and diffusion models.</p>
+      <ul class="links">
+        <li><a href="mailto:moonchaewon2@knu.ac.kr">moonchaewon2@knu.ac.kr</a></li>
+        <li><a href="https://scholar.google.com/citations?user=HTPaLZ4AAAAJ&amp;hl=ko" target="_blank" rel="noopener">Google Scholar</a></li>
+        <li><a href="https://github.com/mchaewon" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/chaewonmoon2/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://mchaewon.github.io/data/cv_moonchaewon.pdf" target="_blank" rel="noopener">CV (PDF)</a></li>
+      </ul>
+    </div>
+    <!-- Shown only when images/profile.jpg exists next to this file. -->
+    <figure class="portrait" hidden>
+      <img src="images/profile.jpg" width="640" height="800" alt="Portrait of Chaewon Moon" onload="this.parentNode.hidden = false">
+    </figure>
+  </header>
 
-  <!-- [1] CompMVR — SIGGRAPH Asia 2026 (co-first author, highlighted) -->
-  <tr bgcolor="#ffffd0">
-    <td style="padding:16px;width:20%;vertical-align:middle">
-      <img class="thumb" src="images/compmvr.png">
-    </td>
-    <td style="padding:8px;width:80%;vertical-align:middle">
-      <a href="https://mchaewon.github.io/CompMVR-project-page/">
-        <span class="papertitle">CompMVR: Compression-Aware Multi-View Restoration Using Diffusion Models for Geometrically Consistent 3D Reconstruction</span>
-      </a>
-      <br>
-      <a href="#">Dong-hwi Kim*</a>
-      <a href="https://scholar.google.com/citations?user=HTPaLZ4AAAAJ&hl=ko"><u>Chaewon Moon*</u></a>, 
-      <a href="https://scholar.google.co.kr/citations?user=Lq8vO8EAAAAJ&amp;hl=ko">Hojun Song</a>,
-      Dongbeom Kim, Junyeong Jang, Aro Kim, Gahyeon Kim, 
-      <a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=ko&amp;user=zocGdPwAAAAJ">Heejung Choi</a>,
-      Jehee Kim, Gianella Cravioto, Sohyun Lee, Gyeongjin Choi, EunHye Jeong, 
-      <a href="https://sites.google.com/view/sooyekim">Soo Ye Kim</a><sup>†</sup>,
-      <a href="https://scholar.google.com/citations?user=RNXzPWEAAAAJ&amp;hl=ko&amp;oi=ao">Jaehyup Lee</a><sup>†</sup>,
-      <a href="https://scholar.google.com/citations?user=ZG8REuYAAAAJ&amp;hl=en">Sang-hyo Park</a><sup>†</sup>
-      <br>
-      <em>SIGGRAPH Asia</em>, 2026 &nbsp;
-      <p></p>
-      <p>Compression-aware multi-view restoration with diffusion models for geometrically consistent 3D reconstruction.</p>
-    </td>
-  </tr>
+  <main id="main">
 
-  <!-- [2] G2P — ECCV 2026 -->
-  <tr>
-    <td style="padding:16px;width:20%;vertical-align:middle">
-      <img class="thumb" src="images/g2p.png">
-    </td>
-    <td style="padding:8px;width:80%;vertical-align:middle">
-      <a href="https://arxiv.org/abs/2601.03510">
-        <span class="papertitle">G2P: Gaussian-to-Point Attribute Alignment for Boundary-Aware 3D Segmentation</span>
-      </a>
-      <br>
-      <a href="https://scholar.google.co.kr/citations?user=Lq8vO8EAAAAJ&amp;hl=ko">Hojun Song*</a>,
-      <a href="https://scholar.google.co.kr/citations?user=m-NwAdUAAAAJ&amp;hl=ko&amp;oi=sra">Chae-yeong Song*</a>,
-      <a href="https://scholar.google.com/citations?user=sPIUOpIAAAAJ&amp;hl=ko">Jeong-hun Hong</a>,
-      <a href="https://scholar.google.com/citations?user=HTPaLZ4AAAAJ&amp;hl=ko"><u>Chaewon Moon</u></a>,
-      <a href="https://sites.google.com/view/sooyekim">Soo Ye Kim</a>,
-      <a href="https://scholar.google.com/citations?user=lTBMax0AAAAJ&amp;hl=zh-CN">Yiyi Liao</a>,
-      <a href="https://scholar.google.com/citations?user=RNXzPWEAAAAJ&amp;hl=ko&amp;oi=ao">Jaehyup Lee</a>,
-      <a href="https://scholar.google.com/citations?user=ZG8REuYAAAAJ&amp;hl=en">Sang-hyo Park</a><sup>†</sup>
-      <br>
-      <em>ECCV</em>, 2026 &nbsp;(Poster)
-      <p></p>
-      <p>G2P aligns 3D Gaussian attributes with point clouds to enhance appearance-aware learning and boundary localization, 
-        improving segmentation of geometrically ambiguous 3D scenes.</p>
-    </td>
-  </tr>
+    <section class="row" id="education" aria-labelledby="h-education">
+      <h2 id="h-education">Educational History</h2>
+      <div class="entries">
+        <div class="entry">
+          <h3>M.S., Kyungpook National University</h3>
+          <span class="when">2025.03 – 2027.02</span>
+          <p class="detail">School of Computer Science and Engineering</p>
+          <p class="detail">Advisor: Prof. Sang-hyo Park</p>
+          <p class="detail">Master's Thesis: <span class="work">“Explicitly Supervised Event-Camera Fusion for 3D Semantic Scene Completion”</span></p>
+        </div>
+        <div class="entry">
+          <h3>B.S., Kyungpook National University</h3>
+          <span class="when">2021.03 – 2025.02</span>
+          <p class="detail">School of Computer Science and Engineering</p>
+        </div>
+      </div>
+    </section>
 
-  <!-- [3] FiDeSR — CVPR 2026 -->
-  <tr>
-    <td style="padding:16px;width:20%;vertical-align:middle">
-      <img class="thumb" src="images/fidesr.png">
-    </td>
-    <td style="padding:8px;width:80%;vertical-align:middle">
-      <a href="https://arxiv.org/pdf/2603.02692">
-        <span class="papertitle">FiDeSR: High-Fidelity and Detail-Preserving One-Step Diffusion Super-Resolution</span>
-      </a>
-      <br>
-      Aro Kim*, Myeongjin Jang*, 
-      <a href="https://scholar.google.com/citations?user=HTPaLZ4AAAAJ&amp;hl=ko"><u>Chaewon Moon</u></a>,
-      Youngjin Shin, Jinwoo Jeong, 
-      <a href="https://scholar.google.com/citations?user=ZG8REuYAAAAJ&amp;hl=en">Sang-hyo Park</a><sup>†</sup>
-      <br>
-      <em>CVPR</em>, 2026 &nbsp;(Poster)
-      <p></p>
-      <p>One-step diffusion super-resolution that preserves high-frequency detail and fidelity.</p>
-    </td>
-  </tr>
+    <section class="row" id="research" aria-labelledby="h-research">
+      <h2 id="h-research">Research Interests</h2>
+      <div class="interests">
+        <div>
+          <h3>3D Scene Understanding</h3>
+          <ul>
+            <li>Semantic Scene Completion</li>
+            <li>Semantic Segmentation</li>
+            <li>Object Detection</li>
+          </ul>
+        </div>
+        <div>
+          <h3>3D Reconstruction</h3>
+          <ul>
+            <li>3D Gaussian Splatting</li>
+            <li>Multi-view Reconstruction</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Image/Video Restoration</h3>
+          <ul>
+            <li>Compression Artifact Removal</li>
+            <li>Super-Resolution</li>
+            <li>Diffusion Models</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Multimodal Learning</h3>
+          <ul>
+            <li>RGB-Event Camera Fusion</li>
+            <li>Multi-sensor Visual Perception</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-  <!-- [4] MVA 2026 — first author, Oral -->
-  <tr>
-    <td style="padding:16px;width:20%;vertical-align:middle">
-      <img class="thumb" src="images/mva2026.png">
-    </td>
-    <td style="padding:8px;width:80%;vertical-align:middle">
-      <a href="#">
-        <span class="papertitle">Boundary-aware Monocular 3D Semantic Scene Completion for Dynamic Objects</span>
-      </a>
-      <br>
-      Dabin Kang*,
-      <a href="https://scholar.google.com/citations?user=HTPaLZ4AAAAJ&amp;hl=ko"><u>Chaewon Moon*</u></a>,
-      Junyeong Jang, Aro Kim,  
-      <a href="https://scholar.google.com/citations?user=ZG8REuYAAAAJ&amp;hl=en">Sang-hyo Park</a><sup>†</sup>
-      <br>
-      <em>MACHINE VISION AND APPLICATIONS</em>
-      <br>
-      <span style="color:#666;">submitted</span>
-      <p></p>
-      <p>.</p>
-    </td>
-  </tr>
+    <section class="row" id="experience" aria-labelledby="h-experience">
+      <h2 id="h-experience">Professional Experience</h2>
+      <div class="entries">
+        <div class="entry">
+          <h3>ISO/IEC JTC 1/SC 29 <span class="label">(<a href="https://www.mpeg.org/" target="_blank" rel="noopener">MPEG</a>)</span></h3>
+          <span class="when">2025.07 – Present</span>
+          <dl class="wg">
+            <dt>WG 3</dt><dd>MPEG Systems</dd>
+            <dt>WG 4</dt><dd>MPEG Video Coding</dd>
+            <dt>WG 7</dt><dd>MPEG Coding of 3D Graphics and Haptics</dd>
+          </dl>
+        </div>
+        <div class="entry">
+          <h3><span lang="ko">신진 표준화 전문가</span> <span class="label">(<a href="https://edu.tta.or.kr/edu/incubatingWebView.do?key=111&amp;prgNo=2" target="_blank" rel="noopener">TTA</a>)</span></h3>
+          <span class="when">2026.04 – Present</span>
+        </div>
+      </div>
+    </section>
 
-  <!-- [4] SPIE 2026 — first author, Oral -->
-  <tr>
-    <td style="padding:16px;width:20%;vertical-align:middle">
-      <img class="thumb" src="images/spie2026.png">
-    </td>
-    <td style="padding:8px;width:80%;vertical-align:middle">
-      <a href="https://www.spiedigitallibrary.org/conference-proceedings-of-spie/14072/1407214/Analysis-of-object-detection-performance-according-to-implicit-and-explicit/10.1117/12.3102154.short">
-        <span class="papertitle">Analysis of Object Detection Performance According to Implicit and Explicit Representations in Novel View Synthesis</span>
-      </a>
-      <br>
-      <a href="https://scholar.google.com/citations?user=HTPaLZ4AAAAJ&amp;hl=ko"><u>Chaewon Moon</u></a>,
-      Aro Kim, Boseong Baek, 
-      <a href="https://scholar.google.com/citations?user=ZG8REuYAAAAJ&amp;hl=en">Sang-hyo Park</a><sup>†</sup>
-      <br>
-      <em>SPIE</em>, 2026 &nbsp;
-      <p></p>
-      <p>How implicit vs. explicit scene representations in novel view synthesis affect downstream object detection performance.</p>
-    </td>
-  </tr>
+    <section class="row" id="publications" aria-labelledby="h-publications">
+      <h2 id="h-publications">Publications</h2>
+      <div>
+        <p class="legend"><span>* Equal contribution</span><span>† Corresponding author</span></p>
+        <ol class="pubs">
 
-  <!-- Journal — Journal of Broadcast Engineering 2024 — first author -->
-  <tr>
-    <td style="padding:16px;width:20%;vertical-align:middle">
-      <img class="thumb" src="images/jbe2024.png">
-    </td>
-    <td style="padding:8px;width:80%;vertical-align:middle">
-      <a href="https://kibme.org/resources/journal/20241223112644499.pdf">
-        <span class="papertitle">A Study on the Vulnerability of Semantic Segmentation Model to Data Transformation</span>
-      </a>
-      <br>
-      <a href="https://scholar.google.com/citations?user=HTPaLZ4AAAAJ&amp;hl=ko"><u>Chaewon Moon</u></a>,
-      Dong-hwi Kim, Dabin Kang,
-      <a href="https://scholar.google.com/citations?user=ZG8REuYAAAAJ&amp;hl=en">Sang-hyo Park</a><sup>†</sup>
-      <br>
-      <em>Journal of Broadcast Engineering (방송공학회논문지)</em>, 2024
-      <p></p>
-      <p>An analysis of how data transformations affect the robustness of semantic segmentation models.</p>
-    </td>
-  </tr>
+          <li class="pub">
+            <div class="pub-venue-col">
+              <div class="venue"><span class="venue-name">SIGGRAPH Asia</span><span class="venue-year">2026</span></div>
+            </div>
+            <div>
+              <h3>CompMVR: Compression-Aware Multi-View Restoration Using Diffusion Models for Geometrically Consistent 3D Reconstruction</h3>
+              <p class="authors">Dong-hwi Kim*, <strong>Chaewon Moon*</strong>, Hojun Song, Dongbeom Kim, Junyeong Jang, Aro Kim, Gahyeon Kim, Heejung Choi, Jehee Kim, Gianella Cravioto, Sohyun Lee, Gyeongjin Choi, EunHye Jeong, Soo Ye Kim†, Jaehyup Lee†, Sang-hyo Park†</p>
+              <p class="summary"><span class="role role-first">First author</span>Lossy compression leaves view-dependent artifacts that break geometric consistency across multi-view images. CompMVR restores all views jointly with a diffusion model, using learned compression priors and cross-view correspondence, and improves novel view synthesis, camera pose estimation, and view matching across codecs and compression levels.</p>
+              <figure class="pub-figure"><img src="images/compmvr.png" width="1200" height="765" alt="CompMVR framework. Stage 1 trains a compression prior embedder with a coding parameter estimator. Stage 2 restores multi-view images with a diffusion UNet conditioned on the compression prior and an estimated artifact map." onerror="this.parentNode.hidden = true"></figure>
+              <ul class="pub-meta">
+                <li><a href="https://mchaewon.github.io/CompMVR-project-page/" target="_blank" rel="noopener">Project Page</a></li>
+                <li><a href="https://arxiv.org/pdf/2610.32800" target="_blank" rel="noopener">arXiv</a></li>
+                <li><a href="https://github.com/mchaewon/CompMVR" target="_blank" rel="noopener">Code</a></li>
+              </ul>
+            </div>
+          </li>
 
-  </tbody></table>
+          <li class="pub">
+            <div class="pub-venue-col">
+              <div class="venue"><span class="venue-name">ECCV</span><span class="venue-year">2026</span></div>
+            </div>
+            <div>
+              <h3>G2P: Gaussian-to-Point Attribute Alignment for Boundary-Aware 3D Segmentation</h3>
+              <p class="authors">Hojun Song*, Chae-yeong Song*, Jeong-hun Hong, <strong>Chaewon Moon</strong>, Soo Ye Kim, Yiyi Liao, Jaehyup Lee, Sang-hyo Park†</p>
+              <p class="summary"><span class="role role-co">Co-author</span>Transfers attributes from optimized 3D Gaussians to point clouds, giving sparse points the appearance cues that geometry-only segmentation lacks. Opacity and scale attributes reduce geometric ambiguity and sharpen object boundaries, without pretrained 2D features or language supervision.</p>
+              <ul class="pub-meta">
+                <li class="note">Poster</li>
+                <li><a href="https://arxiv.org/abs/2601.03510" target="_blank" rel="noopener">arXiv</a></li>
+              </ul>
+            </div>
+          </li>
 
-  <!-- ===================== FOOTER ===================== -->
-  <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-  <tr>
-    <td style="padding:16px;font-size:12px;color:#999;text-align:center;">
-      Template adapted from
-      <a href="https://jonbarron.info/">Jon Barron's</a> public academic website.
-    </td>
-  </tr>
-  </tbody></table>
+          <li class="pub">
+            <div class="pub-venue-col">
+              <div class="venue"><span class="venue-name">CVPR</span><span class="venue-year">2026</span></div>
+            </div>
+            <div>
+              <h3>FiDeSR: High-Fidelity and Detail-Preserving One-Step Diffusion Super-Resolution</h3>
+              <p class="authors">Aro Kim*, Myeongjin Jang*, <strong>Chaewon Moon</strong>, Youngjin Shin, Jinwoo Jeong, Sang-hyo Park†</p>
+              <p class="summary"><span class="role role-co">Co-author</span>A one-step diffusion framework for real-world super-resolution that keeps fine texture while staying faithful to the input. Detail-aware loss weighting and latent residual refinement guide training, and frequency enhancers at inference let users tune the balance without retraining.</p>
+              <ul class="pub-meta">
+                <li class="note">Poster</li>
+                <li><a href="https://arxiv.org/pdf/2603.02692" target="_blank" rel="noopener">arXiv</a></li>
+              </ul>
+            </div>
+          </li>
 
-</td>
-</tr>
-</tbody></table>
+          <li class="pub">
+            <div class="pub-venue-col">
+              <div class="venue"><span class="venue-name">Machine Vision and Applications</span><span class="venue-year">Under review</span></div>
+            </div>
+            <div>
+              <h3>Frequency-Enhanced Camera-Based 3D Semantic Scene Completion</h3>
+              <p class="authors">Dabin Kang*, <strong>Chaewon Moon*</strong>, Junyeong Jang, Aro Kim, Sang-hyo Park†</p>
+              <p class="summary"><span class="role role-first">First author</span>Adds a Fourier-based frequency enhancement module to camera-based semantic scene completion. Multi-scale image features are transformed to the frequency domain, reweighted by a learned attention vector, and added back to the image features before the 2D-to-3D transform.</p>
+              <figure class="pub-figure"><img src="images/mva2026.png" width="1200" height="627" alt="Method overview. Multi-scale image features pass through a Fourier-based frequency enhancement module, are added back to the original features, lifted to 3D, and decoded by a segmentation head." onerror="this.parentNode.hidden = true"></figure>
+              <ul class="pub-meta">
+                <li class="note">Revised manuscript submitted; awaiting final decision</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="pub">
+            <div class="pub-venue-col">
+              <div class="venue"><span class="venue-name">SPIE</span><span class="venue-year">2026</span></div>
+            </div>
+            <div>
+              <h3>Analysis of Object Detection Performance According to Implicit and Explicit Representations in Novel View Synthesis</h3>
+              <p class="authors"><strong>Chaewon Moon</strong>, Aro Kim, Boseong Baek, Sang-hyo Park†</p>
+              <p class="summary"><span class="role role-first">First author</span>Examines how implicit and explicit scene representations in novel view synthesis affect downstream object detection performance.</p>
+              <figure class="pub-figure"><img src="images/spie2026.png" width="1200" height="496" alt="Evaluation pipeline. Videos rendered by ZipNeRF and 3DGS are passed through an object detector, and the detections are scored by mAP against pseudo-labels from the original video." onerror="this.parentNode.hidden = true"></figure>
+              <ul class="pub-meta">
+                <li><a href="https://www.spiedigitallibrary.org/conference-proceedings-of-spie/14072/1407214/Analysis-of-object-detection-performance-according-to-implicit-and-explicit/10.1117/12.3102154.short" target="_blank" rel="noopener">Paper</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="pub">
+            <div class="pub-venue-col">
+              <div class="venue"><span class="venue-name">Journal of Broadcast Engineering</span><span class="venue-year">2024</span></div>
+            </div>
+            <div>
+              <h3>A Study on the Vulnerability of Semantic Segmentation Model to Data Transformation</h3>
+              <p class="authors"><strong>Chaewon Moon</strong>, Dong-hwi Kim, Dabin Kang, Sang-hyo Park†</p>
+              <p class="summary"><span class="role role-first">First author</span>Tests how semantic segmentation models trained on real road scenes hold up under style transfer and HEVC compression. Accuracy drops on the transformed data, and the ViT-based SeaFormer is less sensitive to the shift than the FCN-based ProtoSeg and CTNet.</p>
+              <figure class="pub-figure"><img src="images/jbe2024.png" width="1200" height="468" alt="Experiment overview. Road images transformed by video compression and style transfer are segmented by ProtoSeg, CTNet, and SeaFormer, and the results are compared." onerror="this.parentNode.hidden = true"></figure>
+              <ul class="pub-meta">
+                <li class="note" lang="ko">방송공학회논문지</li>
+                <li><a href="https://kibme.org/resources/journal/20241223112644499.pdf" target="_blank" rel="noopener">PDF</a></li>
+              </ul>
+            </div>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+
+    <section class="row" id="projects" aria-labelledby="h-projects">
+      <h2 id="h-projects">Project Experience</h2>
+      <div class="entries">
+        <div class="entry">
+          <h3><abbr title="National Research Foundation of Korea">NRF</abbr> <span class="label">National Research Foundation of Korea</span></h3>
+          <span class="when">2025.03 – Present</span>
+          <p class="detail title" lang="ko">“다재다능한 멀티모달 AI를 위한 3D Gaussian Splatting의 표현 및 압축 원천기술 연구”</p>
+        </div>
+        <div class="entry">
+          <h3><abbr title="Institute of Information &amp; Communications Technology Planning &amp; Evaluation">IITP</abbr> <span class="label">Institute of Information &amp; Communications Technology Planning &amp; Evaluation</span></h3>
+          <span class="when">2026.01 – 2026.08</span>
+          <p class="detail title" lang="ko">“심뇌혈관질환을 위한 초광역 연합 의료 AI 기술 개발”</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="row" id="contact" aria-labelledby="h-contact">
+      <h2 id="h-contact">Contacts</h2>
+      <dl class="contacts">
+        <dt>E-mail</dt>
+        <dd><a href="mailto:moonchaewon2@knu.ac.kr">moonchaewon2@knu.ac.kr</a></dd>
+        <dt>Profiles</dt>
+        <dd>
+          <ul>
+            <li><a href="https://scholar.google.com/citations?user=HTPaLZ4AAAAJ&amp;hl=ko" target="_blank" rel="noopener">Google Scholar</a></li>
+            <li><a href="https://github.com/mchaewon" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/chaewonmoon2/" target="_blank" rel="noopener">LinkedIn</a></li>
+          </ul>
+        </dd>
+        <dt>Lab</dt>
+        <dd><a href="https://sites.google.com/view/knuvi" target="_blank" rel="noopener">Video Intelligence Lab</a>, Kyungpook National University</dd>
+      </dl>
+    </section>
+
+  </main>
+
+  <footer>Last updated 2026.11</footer>
+
+</div>
 </body>
 </html>
